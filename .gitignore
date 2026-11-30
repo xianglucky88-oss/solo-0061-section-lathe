@@ -1,3 +1,30 @@
+# Local system files and dependencies
 .DS_Store
 node_modules/
+
+# Generated build and coverage output
+build/
+dist/
+out/
 coverage/
+
+# Python runtime and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local environment files
+.env
+.env.*
+.envrc
+.envrc.local
+.direnv/
+
+# Shareable environment templates
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
