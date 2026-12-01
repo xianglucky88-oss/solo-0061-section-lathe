@@ -1,4 +1,5 @@
 import { edgePoint } from './edge-plane.js';
+
 export function trianglePlane(triangle,{axis,value,epsilon}) {
   const distances=triangle.map(point=>point[axis]-value);
   const onPlane=distances.map(distance=>Math.abs(distance)<=epsilon);
@@ -10,5 +11,9 @@ export function trianglePlane(triangle,{axis,value,epsilon}) {
       points.push(edgePoint(triangle[index],triangle[next],distances[index],distances[next]));
     }
   }
-  return points.length===2?points:null;
+  const unique=[];
+  for(const point of points) {
+    if(!unique.some(other=>other.every((coordinate,index)=>Math.abs(coordinate-point[index])<=epsilon))) unique.push(point);
+  }
+  return unique.length===2?unique:null;
 }

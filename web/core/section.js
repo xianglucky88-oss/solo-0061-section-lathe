@@ -1,11 +1,18 @@
 import { trianglePlane } from './triangle-plane.js';
 import { projectPoint } from './project-plane.js';
-import { uniqueSegments } from './segments.js';
+import { groupSegments } from './segments.js';
+
 export function section(model,plane) {
-  const segments=[];
-  for(const triangle of model.triangles) {
+  const entries=[];
+  for(const [faceIndex,triangle] of model.triangles.entries()) {
     const intersection=trianglePlane(triangle,plane);
-    if(intersection) segments.push(intersection.map(point=>projectPoint(point,plane.axis)));
+    if(!intersection) continue;
+    entries.push({
+      faceIndex,
+      line:model.lines[faceIndex],
+      segment:intersection.map(point=>projectPoint(point,plane.axis)),
+      world:intersection
+    });
   }
-  return uniqueSegments(segments,plane.epsilon);
+  return groupSegments(entries,plane.epsilon);
 }
