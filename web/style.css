@@ -10,6 +10,8 @@ section { min-width: 0; background: #1a232d; border: 1px solid #364353; border-r
 figure { margin: 0; }
 figcaption, legend { color: var(--accent); font-weight: 650; margin-bottom: .35rem; }
 canvas { display: block; width: 100%; height: auto; background: #111820; border-radius: .45rem; }
+#section { background: #fff; }
+.hint { font-size: .78rem; color: #8fa0b0; }
 fieldset { border: 1px solid #384857; border-radius: .5rem; margin: 0 0 1rem; padding: .65rem .8rem; min-width: 0; }
 label { display: block; font-size: .9rem; margin: .37rem 0; }
 input, select, button { font: inherit; accent-color: var(--accent); color: inherit; }
