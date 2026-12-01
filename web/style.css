@@ -28,4 +28,6 @@ output { color: var(--accent); font-variant-numeric: tabular-nums; }
 ol { padding-left: 1.4rem; max-height: 16rem; overflow: auto; }
 audio, video { display: block; width: 100%; margin-top: .6rem; }
 footer { min-height: 2.7rem; padding: .75rem 0; color: var(--accent); }
+.note { font-size: .82rem; color: #9fb0c2; margin: .45rem 0 0; }
+.inline { display: inline-flex; align-items: center; gap: .3rem; }
 @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
