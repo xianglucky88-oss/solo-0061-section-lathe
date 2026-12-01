@@ -9,8 +9,17 @@
           <body style="--accent:#8bbcff">
             <header><h1>剖面观察台</h1><p>旋转三角网格、切开工件，并将指定平面的交线交给制图或测量环节。</p></header>
             <main>
-              <section class="stage" aria-label="预览"><figure><figcaption>实时网格视口</figcaption><canvas id="mesh" width="850" height="430" aria-label="网格和裁切效果"></canvas></figure><figure><figcaption>切平面交线</figcaption><canvas id="section" width="850" height="310" aria-label="横截面矢量预览"></canvas></figure></section>
+              <section class="stage" aria-label="预览"><figure><figcaption id="mesh-caption">实时网格视口</figcaption><canvas id="mesh" width="850" height="430" aria-label="网格和裁切效果"></canvas></figure><figure><figcaption id="section-caption">切平面交线</figcaption><canvas id="section" width="850" height="310" aria-label="横截面矢量预览"></canvas></figure></section>
               <section class="controls" aria-label="工作区"><fieldset><legend>工件</legend><label>导入 OBJ <input id="file" type="file" accept=".obj"></label><button id="demo">恢复样件</button></fieldset>
+<fieldset><legend>台阶套样件（回转轮廓）</legend><label for="points">轮廓点：每行一个“轴向位置, 半径”，半径非负，自动闭合</label><textarea id="points" rows="10" spellcheck="false">0, 4
+1, 4
+1, 5
+3, 6
+5, 6
+5, 0
+3, 0
+3, 0.02
+0, 0.02</textarea><p class="hint">可有台阶、锥面、通孔和盲孔；段 k 指第 k 点到第 k+1 点的连线（末点连回第 1 点）。</p><label for="tolerance">误差上限（模型长度单位） <input id="tolerance" type="number" value="0.000001" step="any" min="0"></label><button id="preview">试看回转外形</button><button id="confirm" class="primary">确认台阶套</button><button id="cancel" disabled>取消试看</button></fieldset>
 <fieldset><legend>切平面</legend><label>轴向 <select id="axis"><option value="0">X</option><option value="1" selected>Y</option><option value="2">Z</option></select></label><label>位置 <input id="offset" type="range" min="0" max="1000" value="470"><output id="coordinate"></output></label><label><input id="invert" type="checkbox"> 保留反侧</label></fieldset>
 <fieldset><legend>视角</legend><label>水平方向 <input id="yaw" type="range" min="-180" max="180" value="32"></label><label>竖直方向 <input id="pitch" type="range" min="-89" max="89" value="26"></label></fieldset><dl id="metrics"></dl><button id="export" class="primary">下载剖面 SVG</button></section>
             </main>
