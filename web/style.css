@@ -16,6 +16,11 @@ input, select, button { font: inherit; accent-color: var(--accent); color: inher
 input[type=file], input[type=range] { display: block; width: 100%; }
 input[type=number] { width: 6rem; }
 input { max-width: 100%; }
+fieldset[hidden] { display: none; }
+.bent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem .6rem; }
+.bent-grid label { font-size: .82rem; }
+.bent-grid input[type=number] { width: 100%; }
+.hint { font-size: .8rem; color: var(--accent); margin: .4rem 0 0; }
 button { cursor: pointer; background: #253444; border: 1px solid #536777; border-radius: .45rem; padding: .39rem .65rem; margin: .16rem .24rem .16rem 0; }
 button:hover:not(:disabled), button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
 button:disabled { opacity: .42; cursor: default; }
